@@ -1,0 +1,6 @@
+*.zip
+*.db
+*.db-wal
+*.db-shm
+mokkiappi.json
+photos/
