@@ -1,4 +1,4 @@
-# Mökkiappi 2.2
+# Mökkiappi 2.3
 
 Itsenäinen suomenkielinen PWA-sovellus mökin huoltoihin, kustannuksiin, tapahtumiin, valokuviin ja tehtäviin. 
 Ei Pythonia, Flaskia, Pydroidia, Termuxia, maksullisia palveluja, kirjautumista eikä ulkoisia JavaScript-kirjastoja.
@@ -51,3 +51,9 @@ Jos ongelmia ilmenee, säilytä vanha varmuuskopio. Älä tyhjennä selaimen siv
 ## Varmuuskopiointimuistutus
 
 Asetuksissa voi valita muistutuksen välin (oletus 7 päivää). Lataa ZIP, kopioi se itse laitteen ulkopuolelle (esim. Google Driveen tai tietokoneelle) ja tarkista kopio. Paina sitten **Varmuuskopio tallessa muualla**. Vasta vahvistus nollaa muistutuksen. Aiemman version vahvistetun Drive-varmuuskopion päivämäärä ja muistutusväli säilyvät, jos ne ovat kelvollisia. Aiemmat Drive-tiedostot säilyvät ennallaan, mutta ne palautetaan lataamalla ZIP Drive-sovelluksesta ja käyttämällä paikallista palautusta. Sovellus ei enää tarvitse OAuth-tunnusta eikä tee pilvilatauksia.
+
+## Tuya-lataushistoria
+
+Tuyan Export-toiminnon CSV (Date, Start, End, Duration, Energy(kWh)) voidaan tuoda paikallisesti Sähköauto-kategoriasta. Esikatselu tunnistaa aiemmat Tuya-tuonnit sekä käsin kirjatut samat päivät ja kWh-määrät tai päivän yhteissummat. Epäselvät lataukset ovat oletuksena valitsematta. Päivämääränä käytetään latauksen aloituspäivää; päättymisaika ja kesto tallentuvat muistiinpanoihin. Tuonnissa ei lähetetä tiedostoja palvelimelle eikä poisteta aiempia tapahtumia tai kuvia.
+
+Androidin Chromeen asennettu PWA voi vastaanottaa CSV-tiedoston järjestelmän jakovalikosta Web Share Target API:n kautta. Jos Mökkiappi ei ilmesty jakovalikkoon, avaa sovellus ja odota Chrome-asennuksen manifestipäivitystä tai käytä Sähköauto → Tuo Tuya-lataukset (CSV). Älä tyhjennä sovelluksen sivustotietoja.
