@@ -1,4 +1,4 @@
-# Mökkiappi 2.1
+# Mökkiappi 2.2
 
 Itsenäinen suomenkielinen PWA-sovellus mökin huoltoihin, kustannuksiin, tapahtumiin, valokuviin ja tehtäviin. 
 Ei Pythonia, Flaskia, Pydroidia, Termuxia, maksullisia palveluja, kirjautumista eikä ulkoisia JavaScript-kirjastoja.
@@ -22,7 +22,7 @@ Pidä sama Pages-osoite ja repositorio. Korvaa sovellustiedostot uudella versiol
 ## Tietosuoja ja varmuuskopiot
 
 - GitHub-repoon viedään vain sovelluksen koodi ja yleiset graafiset resurssit. ÄLÄ vie sinne vanhoja tai uusia ZIP-varmuuskopioita, SQLite-tietokantaa tai henkilökohtaisia kuvia.
-- Merkinnät, asetukset ja kuvat tallennetaan puhelimen selaimen IndexedDB-tietokantaan. Sovellus ei lähetä niitä verkkoon automaattisesti eikä synkronoi niitä toiseen puhelimeen. Valinnainen Drive-varmuuskopiointi lähettää koko ZIP-tiedoston käyttäjän valitsemalle Google-tilille vain nimenomaisella painikkeella.
+- Merkinnät, asetukset ja kuvat tallennetaan puhelimen selaimen IndexedDB-tietokantaan. Sovellus ei lähetä niitä verkkoon eikä synkronoi niitä toiseen puhelimeen. ZIP-tiedoston voi itse kopioida puhelimen ulkopuolelle esimerkiksi Google Drive -sovelluksella.
 - Tietoja ei erikseen salata. Sama selainprofiili ja sama verkkosivuston alkuperä (origin) jakavat tallennustilan, joten vältä tuntemattomia sovelluksia samalla GitHub Pages -verkkotunnuksella.
 - Jos selaimen sivustotiedot poistetaan, sovellus poistetaan tietoineen tai vaihdetaan puhelinta, paikalliset tiedot voivat hävitä. Lataa säännöllisesti ZIP-varmuuskopio, säilytä se turvallisesti ja tarvittaessa palauta se uudessa sovelluksessa.
 - Asetuksissa voi pyytää pysyvää tallennustilaa. Selain päättää, myönnetäänkö pyyntö; tämä ei korvaa varmuuskopiointia.
@@ -48,6 +48,6 @@ Tarkistettu JavaScriptin syntaksi, näkymien muodostus, vanhan SQLite/ZIP-varmuu
 
 Jos ongelmia ilmenee, säilytä vanha varmuuskopio. Älä tyhjennä selaimen sivustotietoja ennen kuin olet ladannut uuden varmuuskopion.
 
-## Google Drive -varmuuskopiointi
+## Varmuuskopiointimuistutus
 
-Katso [kertaluonteinen käyttöönotto-ohje](drive-ohje.html). Käyttää rajattua drive.file-oikeutta, päivättyjä kopioita ja 7 päivän oletusmuistutusta sovelluksen sisällä. Tunnus säilyy selaimessa; OAuth-käyttöoikeustunniste vain muistissa.
+Asetuksissa voi valita muistutuksen välin (oletus 7 päivää). Lataa ZIP, kopioi se itse laitteen ulkopuolelle (esim. Google Driveen tai tietokoneelle) ja tarkista kopio. Paina sitten **Varmuuskopio tallessa muualla**. Vasta vahvistus nollaa muistutuksen. Aiemman version vahvistetun Drive-varmuuskopion päivämäärä ja muistutusväli säilyvät, jos ne ovat kelvollisia. Aiemmat Drive-tiedostot säilyvät ennallaan, mutta ne palautetaan lataamalla ZIP Drive-sovelluksesta ja käyttämällä paikallista palautusta. Sovellus ei enää tarvitse OAuth-tunnusta eikä tee pilvilatauksia.
