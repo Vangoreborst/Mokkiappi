@@ -8,8 +8,8 @@ window.MokkiBackup = (() => {
  function crc(b){let c=0xffffffff;for(const x of b)c=crcTable[(c^x)&255]^(c>>>8);return (c^0xffffffff)>>>0}
  function assert(ok,msg){if(!ok)throw Error(msg)}
  const max=512*1024*1024;
- async function readZip(file){
-  assert(file.size<=max,'ZIP on liian suuri (enintään 512 Mt).');
+ async function readZip(file,limit=max){
+  assert(file.size<=limit,'ZIP on liian suuri (enintään 512 Mt).');
   const b=new Uint8Array(await file.arrayBuffer()),v=td(b),u16=o=>v.getUint16(o,true),u32=o=>v.getUint32(o,true);
   let e=b.length-22;while(e>=Math.max(0,b.length-65557)){if(u32(e)===0x06054b50&&e+22+u16(e+20)===b.length)break;e--}
   assert(e>=0&&e>=b.length-65557,'ZIP-tiedoston loppua ei löydy.');
@@ -23,7 +23,7 @@ window.MokkiBackup = (() => {
    const name=dec.decode(b.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
    if(name.endsWith('/'))continue;
    assert(!result.has(name)&&!(flags&1)&&[0,8].includes(method),'ZIP sisältää salausta, duplikaatteja tai tuntemattoman pakkaustavan.');
-   total+=size;assert(total<=max,'Purettu varmuuskopio on liian suuri.');
+   total+=size;assert(total<=limit,'Purettu varmuuskopio on liian suuri.');
    assert(off+30<=b.length&&u32(off)===0x04034b50,'ZIP-jäsenen otsake puuttuu.');
    const start=off+30+u16(off+26)+u16(off+28);assert(start+cs<=b.length,'ZIP-jäsen on katkennut.');
    let raw=b.subarray(start,start+cs);

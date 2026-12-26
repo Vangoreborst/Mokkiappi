@@ -1,4 +1,4 @@
-# Mökkiappi 2.3
+# Mökkiappi 2.4
 
 Itsenäinen suomenkielinen PWA-sovellus mökin huoltoihin, kustannuksiin, tapahtumiin, valokuviin ja tehtäviin. 
 Ei Pythonia, Flaskia, Pydroidia, Termuxia, maksullisia palveluja, kirjautumista eikä ulkoisia JavaScript-kirjastoja.
@@ -57,3 +57,7 @@ Asetuksissa voi valita muistutuksen välin (oletus 7 päivää). Lataa ZIP, kopi
 Tuyan Export-toiminnon CSV (Date, Start, End, Duration, Energy(kWh)) voidaan tuoda paikallisesti Sähköauto-kategoriasta. Esikatselu tunnistaa aiemmat Tuya-tuonnit sekä käsin kirjatut samat päivät ja kWh-määrät tai päivän yhteissummat. Epäselvät lataukset ovat oletuksena valitsematta. Päivämääränä käytetään latauksen aloituspäivää; päättymisaika ja kesto tallentuvat muistiinpanoihin. Tuonnissa ei lähetetä tiedostoja palvelimelle eikä poisteta aiempia tapahtumia tai kuvia.
 
 Androidin Chromeen asennettu PWA voi vastaanottaa CSV-tiedoston järjestelmän jakovalikosta Web Share Target API:n kautta. Jos Mökkiappi ei ilmesty jakovalikkoon, avaa sovellus ja odota Chrome-asennuksen manifestipäivitystä tai käytä Sähköauto → Tuo Tuya-lataukset (CSV). Älä tyhjennä sovelluksen sivustotietoja.
+
+## Caruna-kuukausituonti
+
+Valitse Sähkö-kategoriasta **Tuo Carunan kuukausiraportti**. Sovellus lukee paikallisesti yhden tai useamman kuukausikohtaisen XLSX- tai CSV-tiedoston ja tuo Kokonaissiirto (kWh) sekä Kokonaismaksu (€) -sarakkeet. Saman kuukauden identtiset rivit ohitetaan, muuttuneet voi päivittää esikatselussa, ja mahdolliset käsin kirjatut kuukausimerkinnät pyydetään tarkistamaan. Tarkalleen täsmäävät vuosimerkinnät voidaan arkistoida vahvistamalla: kWh ja hinta poistuvat laskentasummista, mutta alkuperäinen merkintä, muistiinpanot, luvut ja kuvat säilyvät. Varmuuskopioi ennen tuontia. Vajaa kuukausi voidaan päivittää myöhemmin uudesta raportista. Carunan Kokonaismaksu tarkoittaa raportin verkkopalvelumaksua, ei erillisen sähkönmyyjän laskua.

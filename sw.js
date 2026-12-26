@@ -1,5 +1,5 @@
-const CACHE='mokkiappi-v2.3.0-tuya-1';
-const URLS=['./','./index.html','./style.css','./app.js','./tuya-import.js','./backup.js','./backup-reminder.js','./backup-reminder.css','./drive-ohje.html','./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png','./assets/hero.jpg'];
+const CACHE='mokkiappi-v2.4.0-caruna-1';
+const URLS=['./','./index.html','./style.css','./app.js','./tuya-import.js','./caruna-import.js','./backup.js','./backup-reminder.js','./backup-reminder.css','./drive-ohje.html','./manifest.webmanifest','./assets/icon-192.png','./assets/icon-512.png','./assets/hero.jpg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(URLS.map(url=>new Request(new URL(url,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mokkiappi-v')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 async function receiveSharedCSV(request){
